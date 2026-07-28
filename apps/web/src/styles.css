@@ -1,0 +1,232 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Onest:wght@500;600&display=swap");
+
+:root {
+  font-family: "Manrope", sans-serif;
+  color: #101820;
+  background: #f2f0e9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.shell {
+  min-height: 100vh;
+  padding: 24px clamp(20px, 5vw, 76px) 64px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 4%, rgba(247, 177, 70, 0.28), transparent 24rem),
+    linear-gradient(135deg, #f7f5ef 0%, #efede5 100%);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(16, 24, 32, 0.14);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  font-family: "Onest", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.brandMark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: #f7f5ef;
+  background: #101820;
+  border-radius: 50%;
+  letter-spacing: 0;
+}
+
+.health {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #5d635f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.healthDot {
+  width: 8px;
+  height: 8px;
+  background: #c4a45e;
+  border-radius: 50%;
+}
+
+.health--online .healthDot {
+  background: #1f9d68;
+  box-shadow: 0 0 0 5px rgba(31, 157, 104, 0.12);
+}
+
+.health--offline .healthDot {
+  background: #c75845;
+}
+
+.hero {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(72px, 11vw, 150px) 0 clamp(70px, 10vw, 132px);
+}
+
+.hero::after {
+  position: absolute;
+  top: 18%;
+  right: 3%;
+  width: clamp(180px, 28vw, 410px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(16, 24, 32, 0.16);
+  border-radius: 50%;
+  content: "";
+}
+
+.eyebrow {
+  margin: 0 0 28px;
+  color: #8b5b28;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: 0;
+  font-family: "Onest", sans-serif;
+  font-size: clamp(54px, 9vw, 132px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+}
+
+.heroText {
+  max-width: 590px;
+  margin: 42px 0 32px;
+  color: #555c58;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.7;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding: 15px 21px;
+  color: #f7f5ef;
+  background: #101820;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.moduleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1440px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(16, 24, 32, 0.16);
+  border-left: 1px solid rgba(16, 24, 32, 0.16);
+}
+
+.moduleCard {
+  position: relative;
+  min-height: 250px;
+  padding: 26px;
+  border-right: 1px solid rgba(16, 24, 32, 0.16);
+  border-bottom: 1px solid rgba(16, 24, 32, 0.16);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.moduleCard:hover {
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.45);
+  transform: translateY(-4px);
+}
+
+.moduleMeta {
+  display: flex;
+  justify-content: space-between;
+  color: #8a8e89;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.moduleCard h2 {
+  margin: 74px 0 10px;
+  font-family: "Onest", sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.moduleCard p {
+  max-width: 260px;
+  margin: 0;
+  color: #656a66;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.moduleArrow {
+  position: absolute;
+  right: 26px;
+  bottom: 22px;
+  font-size: 20px;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding-inline: 18px;
+  }
+
+  .health {
+    max-width: 160px;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .hero::after {
+    top: 10%;
+    right: -24%;
+  }
+
+  .moduleGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .moduleCard {
+    min-height: 210px;
+  }
+}

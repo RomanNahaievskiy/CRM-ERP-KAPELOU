@@ -1,0 +1,20 @@
+{
+  "name": "kapelou-crm-erp",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@kapelou/shared && npm run build --workspace=@kapelou/api && npm run build --workspace=@kapelou/web",
+    "dev:api": "npm run dev --workspace=@kapelou/api",
+    "dev:web": "npm run dev --workspace=@kapelou/web",
+    "check": "npm run typecheck --workspaces --if-present",
+    "db:migrate": "npm run db:migrate --workspace=@kapelou/api",
+    "db:inspect": "npm run db:inspect --workspace=@kapelou/api"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
