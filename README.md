@@ -66,6 +66,9 @@ npm run build:api
 
 React/Vite збирається локально або в CI командою `npm run build:web`, оскільки
 production-сервер не зобов'язаний мати сумісне середовище для нативного Rollup.
+Готовий каталог `apps/web/dist` завантажується на сервер у ту саму monorepo-
+структуру. Express автоматично віддає його як SPA, тоді як API залишається під
+шляхом `/api`.
 
 ## Google Apps Script
 

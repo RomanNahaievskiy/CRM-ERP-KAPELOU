@@ -7,6 +7,7 @@
     "packages/*"
   ],
   "scripts": {
+    "start": "npm run start --workspace=@kapelou/api",
     "build": "npm run build --workspace=@kapelou/shared && npm run build --workspace=@kapelou/api && npm run build --workspace=@kapelou/web",
     "build:api": "npm run build --workspace=@kapelou/api",
     "build:web": "npm run build --workspace=@kapelou/shared && npm run build --workspace=@kapelou/web",

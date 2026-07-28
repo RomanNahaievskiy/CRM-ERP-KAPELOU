@@ -4,4 +4,4 @@ node_modules/
 *.log
 *.tsbuildinfo
 **/dist/
-ServerApi-deploy.zip
+
