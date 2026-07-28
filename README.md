@@ -51,10 +51,21 @@ React буде доступний на `http://localhost:5173`, API — на
 
 ```bash
 npm run build
+npm run build:api
+npm run build:web
 npm run check
 npm run db:migrate
 npm run db:inspect
 ```
+
+На shared hosting API можна компілювати окремо:
+
+```bash
+npm run build:api
+```
+
+React/Vite збирається локально або в CI командою `npm run build:web`, оскільки
+production-сервер не зобов'язаний мати сумісне середовище для нативного Rollup.
 
 ## Google Apps Script
 

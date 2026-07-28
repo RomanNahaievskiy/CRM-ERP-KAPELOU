@@ -8,6 +8,8 @@
   ],
   "scripts": {
     "build": "npm run build --workspace=@kapelou/shared && npm run build --workspace=@kapelou/api && npm run build --workspace=@kapelou/web",
+    "build:api": "npm run build --workspace=@kapelou/api",
+    "build:web": "npm run build --workspace=@kapelou/shared && npm run build --workspace=@kapelou/web",
     "dev:api": "npm run dev --workspace=@kapelou/api",
     "dev:web": "npm run dev --workspace=@kapelou/web",
     "check": "npm run typecheck --workspaces --if-present",
