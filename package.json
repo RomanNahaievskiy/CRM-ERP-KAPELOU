@@ -2,6 +2,7 @@
   "name": "kapelou-crm-erp",
   "version": "0.1.0",
   "private": true,
+  "startup": "npm run start --workspace=@kapelou/api",
   "workspaces": [
     "apps/*",
     "packages/*"
