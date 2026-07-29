@@ -1,17 +1,12 @@
 import { useEffect, useState } from "react";
 import type { HealthResponse } from "@kapelou/shared";
 import { fetchHealth } from "./api/health";
+import { ProtocolWizard } from "./features/protocol-form/ProtocolWizard";
 
 type HealthState =
   | { status: "loading" }
   | { status: "online"; data: HealthResponse }
   | { status: "offline" };
-
-const modules = [
-  { code: "CL", title: "Клієнти", detail: "Компанії, контакти та локації" },
-  { code: "CO", title: "Договори", detail: "Терміни, покриття та статуси" },
-  { code: "SR", title: "Сервіс", detail: "Звернення, роботи та протоколи" },
-];
 
 export function App() {
   const [health, setHealth] = useState<HealthState>({ status: "loading" });
@@ -25,48 +20,27 @@ export function App() {
   }, []);
 
   return (
-    <main className="shell">
+    <main className="appShell">
       <nav className="topbar" aria-label="Головна навігація">
         <a className="brand" href="/" aria-label="KAPELOU — головна">
           <span className="brandMark">K</span>
           <span>KAPELOU</span>
         </a>
+        <div className="topbarContext">
+          <span>Сервіс</span>
+          <span className="contextDivider" />
+          <strong>Новий протокол</strong>
+        </div>
         <div className={`health health--${health.status}`}>
           <span className="healthDot" />
           {health.status === "online"
-            ? `Система онлайн · ${health.data.responseTimeMs} мс`
+            ? `API онлайн · ${health.data.responseTimeMs} мс`
             : health.status === "loading"
-              ? "Перевіряємо систему"
-              : "Немає зв’язку з API"}
+              ? "Перевіряємо API"
+              : "API недоступний"}
         </div>
       </nav>
-
-      <section className="hero">
-        <p className="eyebrow">CRM / ERP · сервісна платформа</p>
-        <h1>Робота команди.<br />В одному ритмі.</h1>
-        <p className="heroText">
-          Клієнти, договори, локації та сервісні роботи — у спільному
-          робочому просторі з прозорою історією.
-        </p>
-        <button className="primaryButton" type="button">
-          Відкрити робочий простір
-          <span aria-hidden="true">↗</span>
-        </button>
-      </section>
-
-      <section className="moduleGrid" aria-label="Модулі системи">
-        {modules.map((module, index) => (
-          <article className="moduleCard" key={module.code}>
-            <div className="moduleMeta">
-              <span>{module.code}</span>
-              <span>0{index + 1}</span>
-            </div>
-            <h2>{module.title}</h2>
-            <p>{module.detail}</p>
-            <span className="moduleArrow" aria-hidden="true">→</span>
-          </article>
-        ))}
-      </section>
+      <ProtocolWizard />
     </main>
   );
 }

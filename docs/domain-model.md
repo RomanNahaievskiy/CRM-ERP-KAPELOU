@@ -65,5 +65,49 @@ erDiagram
 → перевірка та створення протоколу
 ```
 
-Кроки форми показуються умовно залежно від категорії звернення, гарантійності,
+Кроки форми показуються умовно залежно від типу послуги, гарантійності,
 режиму роботи, наявності несправності та договору.
+
+## Договори та покриття обладнання
+
+Договір має один із двох видів:
+
+- `equipment_supply` — договір постачання обладнання;
+- `service` — договір технічної підтримки та обслуговування.
+
+Договір постачання має специфікації (`contract_specifications`). Позиції
+специфікації (`supply_contract_items`) можуть бути пов’язані з установленою
+одиницею обладнання та містять власні дати початку і завершення гарантії.
+
+Сервісний договір має записи покриття (`service_contract_coverages`). Один
+запис визначає тип послуги, строк дії та область покриття:
+
+- конкретне обладнання, якщо заповнено `equipment_id`;
+- обладнання локації, якщо заповнено лише `location_id`;
+- обладнання клієнта за договором, якщо обидва поля порожні.
+
+Підстава визначається окремо для кожної позиції `protocol_equipment`:
+
+1. чинна гарантія позиції договору постачання → `warranty`;
+2. чинне сервісне покриття обладнання, локації та типу послуги → `contract`;
+3. відсутнє покриття → `paid`.
+
+Система зберігає розраховану (`calculated_coverage_type`) і фактично обрану
+(`coverage_type`) підстави. Якщо користувач змінює розраховану підставу, поле
+`coverage_override_reason` має бути обов’язковим.
+
+```mermaid
+erDiagram
+  CONTRACTS ||--o{ CONTRACT_SPECIFICATIONS : contains
+  CONTRACT_SPECIFICATIONS ||--o{ SUPPLY_CONTRACT_ITEMS : lists
+  EQUIPMENT o|--o| SUPPLY_CONTRACT_ITEMS : supplied_as
+
+  CONTRACTS ||--o{ SERVICE_CONTRACT_COVERAGES : defines
+  CUSTOMER_LOCATIONS o|--o{ SERVICE_CONTRACT_COVERAGES : scopes
+  EQUIPMENT o|--o{ SERVICE_CONTRACT_COVERAGES : scopes
+  SERVICE_TYPES ||--o{ SERVICE_CONTRACT_COVERAGES : permits
+
+  PROTOCOL_EQUIPMENT }o--o| CONTRACTS : covered_by
+  PROTOCOL_EQUIPMENT }o--o| SUPPLY_CONTRACT_ITEMS : warranty_source
+  PROTOCOL_EQUIPMENT }o--o| SERVICE_CONTRACT_COVERAGES : service_source
+```

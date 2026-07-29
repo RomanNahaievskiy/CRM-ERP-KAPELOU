@@ -21,7 +21,11 @@ export type ContractStatus =
   | "expired"
   | "terminated";
 
-export type RequestCategory =
+export type ContractKind =
+  | "equipment_supply"
+  | "service";
+
+export type ServiceTypeCode =
   | "planned_maintenance"
   | "repair"
   | "technical_support";
@@ -51,9 +55,12 @@ export type CompletionStatus =
 
 export type EquipmentState =
   | "operational"
+  | "partially_operational"
   | "faulty"
+  | "needs_diagnostics"
   | "needs_repair"
-  | "needs_replacement";
+  | "needs_replacement"
+  | "beyond_repair";
 
 export type TransportType = "company_car" | "public_transport" | "other";
 
@@ -98,6 +105,61 @@ export interface Employee {
   isActive: boolean;
 }
 
+export interface Contract {
+  id: EntityId;
+  customerId: EntityId;
+  contractNumber: string;
+  title: string | null;
+  contractKind: ContractKind;
+  signedAt: string | null;
+  validFrom: string;
+  validUntil: string | null;
+  status: ContractStatus;
+  autoRenewal: boolean;
+  currency: string;
+  contractAmount: number | null;
+  documentUrl: string | null;
+  notes: string | null;
+  isActive: boolean;
+}
+
+export interface ContractSpecification {
+  id: EntityId;
+  contractId: EntityId;
+  specificationNumber: string;
+  title: string | null;
+  signedAt: string | null;
+  validFrom: string | null;
+  validUntil: string | null;
+  documentUrl: string | null;
+  notes: string | null;
+}
+
+export interface SupplyContractItem {
+  id: EntityId;
+  specificationId: EntityId;
+  equipmentId: EntityId | null;
+  itemName: string;
+  model: string | null;
+  serialNumber: string | null;
+  quantity: number;
+  suppliedAt: string | null;
+  warrantyStartsAt: string | null;
+  warrantyEndsAt: string | null;
+  notes: string | null;
+}
+
+export interface ServiceContractCoverage {
+  id: EntityId;
+  contractId: EntityId;
+  locationId: EntityId | null;
+  equipmentId: EntityId | null;
+  serviceTypeId: EntityId;
+  validFrom: string;
+  validUntil: string | null;
+  notes: string | null;
+}
+
 export interface ServiceRequest {
   id: EntityId;
   customerId: EntityId;
@@ -105,9 +167,19 @@ export interface ServiceRequest {
   authorizedPersonId: EntityId | null;
   serviceTypeId: EntityId;
   requestedAt: string;
-  category: RequestCategory;
   failureDescription: string | null;
   status: RequestStatus;
+}
+
+export interface ProtocolEquipmentCoverage {
+  protocolId: EntityId;
+  equipmentId: EntityId;
+  calculatedCoverageType: CoverageType | null;
+  coverageType: CoverageType | null;
+  sourceContractId: EntityId | null;
+  supplyContractItemId: EntityId | null;
+  serviceCoverageId: EntityId | null;
+  coverageOverrideReason: string | null;
 }
 
 export interface ServiceProtocol {
