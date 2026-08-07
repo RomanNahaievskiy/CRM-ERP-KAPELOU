@@ -2,28 +2,39 @@
   "name": "@kapelou/api",
   "version": "0.1.0",
   "private": true,
-  "description": "Express API for the KAPELOU CRM/ERP platform",
-  "main": "dist/server.js",
+  "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
     "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "db:migrate": "node dist/scripts/migrate.js",
-    "db:inspect": "node dist/scripts/inspect-schema.js"
-  },
-  "engines": {
-    "node": ">=18"
+    "typecheck": "tsc -p tsconfig.json --noEmit --pretty false",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:check": "tsx src/scripts/check-database.ts",
+    "auth:bootstrap": "tsx src/scripts/bootstrap-auth.ts",
+    "mail:check": "tsx src/scripts/check-mail.ts"
   },
   "dependencies": {
-    "dotenv": "^16.6.1",
-    "express": "^5.1.0",
-    "mysql2": "^3.14.3"
+    "@fastify/cookie": "^11.1.2",
+    "@fastify/cors": "^11.1.0",
+    "@fastify/helmet": "^13.0.1",
+    "@fastify/rate-limit": "^11.2.0",
+    "@fastify/static": "^10.1.3",
+    "@kapelou/contracts": "*",
+    "dotenv": "^17.2.1",
+    "drizzle-orm": "^0.45.2",
+    "fastify": "^5.5.0",
+    "mysql2": "^3.14.5",
+    "nodemailer": "^9.0.5",
+    "zod": "^4.1.5"
   },
   "devDependencies": {
-    "@types/express": "^5.0.3",
-    "@types/node": "^24.1.0",
-    "tsx": "^4.20.3",
-    "typescript": "^5.8.3"
+    "@types/node": "^24.3.0",
+    "@types/nodemailer": "^8.0.1",
+    "drizzle-kit": "^0.31.4",
+    "tsx": "^4.20.5",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
   }
 }

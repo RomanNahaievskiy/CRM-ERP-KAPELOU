@@ -1,49 +1,51 @@
 import "dotenv/config";
+import { z } from "zod";
 
-export interface DatabaseConfig {
-  socketPath?: string;
-  host: string;
-  port: number;
-  name: string;
-  user: string;
-  password: string;
-  connectionLimit: number;
-}
+const envSchema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  HOST: z.string().default("127.0.0.1"),
+  PORT: z.string().default("3000"),
+  SOCKET_PATH: z.string().min(1).optional(),
+  LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
+  WEB_ORIGIN: z.string().url().default("http://localhost:5173"),
+  DATABASE_URL: z.string().url().optional(),
+  WEB_APP_URL: z.string().url().default("http://localhost:5173"),
+  SMTP_HOST: z.string().min(1).optional(),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65_535).optional(),
+  SMTP_SECURE: z.preprocess(value => value === true || value === "true", z.boolean()).default(false),
+  SMTP_USER: z.string().min(1).optional(),
+  SMTP_PASSWORD: z.string().min(1).optional(),
+  SMTP_FROM: z.string().min(1).optional(),
+  WEB_DIST_PATH: z.string().min(1).optional(),
+});
 
-function positiveInteger(value: string | undefined, fallback: number): number {
-  const parsed = Number.parseInt(value ?? "", 10);
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
-}
+export type AppConfig = z.infer<typeof envSchema>;
 
-function required(name: string): string {
-  const value = process.env[name]?.trim();
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
+export type ListenTarget =
+  | { path: string }
+  | { host: string; port: number };
+
+export function readConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
+  const result = envSchema.safeParse(source);
+  if (!result.success) {
+    const details = result.error.issues.map(issue => `${issue.path.join(".")}: ${issue.message}`).join("; ");
+    throw new Error(`Invalid environment configuration: ${details}`);
   }
-  return value;
+  return result.data;
 }
 
-export function databaseConfig(): DatabaseConfig {
-  const socketPath = process.env.DB_SOCKET?.trim() || undefined;
+export function resolveListenTarget(config: AppConfig): ListenTarget {
+  const socketPath = config.SOCKET_PATH ?? (isSocketPath(config.PORT) ? config.PORT : undefined);
+  if (socketPath) return { path: socketPath };
 
-  return {
-    socketPath,
-    host: socketPath ? "" : required("DB_HOST"),
-    port: positiveInteger(process.env.DB_PORT, 3306),
-    name: required("DB_NAME"),
-    user: required("DB_USER"),
-    password: required("DB_PASSWORD"),
-    connectionLimit: positiveInteger(process.env.DB_CONNECTION_LIMIT, 5),
-  };
-}
-
-export function listenTarget(): string | number {
-  const value = process.env.PORT?.trim();
-  if (value && !/^\d+$/.test(value)) {
-    return value;
+  const port = Number(config.PORT);
+  if (!Number.isInteger(port) || port < 1 || port > 65_535) {
+    throw new Error("PORT must be a valid TCP port or an absolute Unix socket path");
   }
-  return positiveInteger(value, 3000);
+
+  return { host: config.HOST, port };
 }
 
-export const environment = process.env.NODE_ENV || "development";
-export const listenHost = process.env.HOST || "0.0.0.0";
+function isSocketPath(value: string): boolean {
+  return value.startsWith("/");
+}

@@ -1,86 +1,37 @@
-# KAPELOU CRM/ERP
+# KAPELOU Installed Base Management System
 
-Монорепозиторій сервісної CRM/ERP-платформи.
+Customer portal and backend API for the KAPELOU Installed Base Management System.
 
-## Структура
+## Structure
 
-```text
-.
-├── apps/
-│   ├── web/                         React + TypeScript + Vite
-│   │   └── src/
-│   │       ├── api/                 HTTP-клієнти
-│   │       ├── App.tsx
-│   │       └── main.tsx
-│   └── api/                         Express + TypeScript + MySQL
-│       ├── migrations/              версійовані SQL-міграції
-│       └── src/
-│           ├── config/              environment-конфігурація
-│           ├── database/            MySQL pool
-│           ├── middleware/          Express middleware
-│           ├── modules/             бізнес-модулі API
-│           └── scripts/             CLI-команди
-├── integrations/
-│   └── google-apps-script/          GAS, Google Docs/Sheets/Drive
-├── packages/
-│   └── shared/                      спільні TypeScript-контракти
-├── docs/
-│   └── domain-model.md              ER-модель і бізнес-правила
-├── package.json                     npm workspaces і кореневі команди
-└── package-lock.json                єдиний lock-файл
-```
+- `apps/web/` — React web application
+- `apps/api/` — Fastify backend API with MySQL 5.7 support
+- `packages/contracts/` — shared API schemas and types
+- `packages/` — reusable packages
+- `database/` — database schema and migrations
+- `docs/` — requirements and architecture decisions
+- `integrations/` — external system integrations
+- `tests/` — cross-application and acceptance tests
 
-## Початок роботи
+## Development
 
 ```bash
 npm install
-npm run build
-```
-
-Для локальної розробки API й frontend запускаються у двох терміналах:
-
-```bash
-npm run dev:api
 npm run dev:web
+npm run dev:api
 ```
 
-React буде доступний на `http://localhost:5173`, API — на
-`http://localhost:3000`. Vite проксіює `/api` на Express.
-
-## Команди
+Production build:
 
 ```bash
 npm run build
-npm run build:api
-npm run build:web
-npm run check
-npm run db:migrate
-npm run db:inspect
+npm run test
 ```
 
-На shared hosting API можна компілювати окремо:
+## Cityhost Node.js
+
+The API supports both a numeric TCP `PORT` for local development and a Unix socket path supplied through `PORT` or `SOCKET_PATH` by Cityhost. The configured startup command is:
 
 ```bash
-npm run build:api
+npm run start --workspace=@kapelou/api
 ```
-
-React/Vite збирається локально або в CI командою `npm run build:web`, оскільки
-production-сервер не зобов'язаний мати сумісне середовище для нативного Rollup.
-Готовий каталог `apps/web/dist` завантажується на сервер у ту саму monorepo-
-структуру. Express автоматично віддає його як SPA, тоді як API залишається під
-шляхом `/api`.
-
-## Google Apps Script
-
-Інтеграція ізольована від основного застосунку:
-
-```bash
-cd integrations/google-apps-script
-clasp push
-```
-
-GAS залишається додатковим інструментом для Google Docs, Sheets і Drive, а не
-основним сховищем даних.
-
-Опис узгодженої предметної області знаходиться у
-[`docs/domain-model.md`](docs/domain-model.md).

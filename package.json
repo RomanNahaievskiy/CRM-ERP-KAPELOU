@@ -1,24 +1,26 @@
 {
-  "name": "kapelou-crm-erp",
+  "name": "kapelou-installed-base",
   "version": "0.1.0",
   "private": true,
-  "startup": "npm run start --workspace=@kapelou/api",
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "scripts": {
-    "start": "npm run start --workspace=@kapelou/api",
-    "build": "npm run build --workspace=@kapelou/shared && npm run build --workspace=@kapelou/api && npm run build --workspace=@kapelou/web",
-    "build:api": "npm run build --workspace=@kapelou/api",
-    "build:web": "npm run build --workspace=@kapelou/shared && npm run build --workspace=@kapelou/web",
-    "dev:api": "npm run dev --workspace=@kapelou/api",
-    "dev:web": "npm run dev --workspace=@kapelou/web",
-    "check": "npm run typecheck --workspaces --if-present",
+    "dev": "npm run dev:web",
+    "dev:web": "npm run build --workspace=@kapelou/contracts && npm run dev --workspace=@kapelou/web",
+    "dev:api": "npm run build --workspace=@kapelou/contracts && npm run dev --workspace=@kapelou/api",
+    "build": "npm run build --workspace=@kapelou/contracts && npm run build --workspace=@kapelou/api && npm run build --workspace=@kapelou/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run build --workspace=@kapelou/contracts && npm run test --workspace=@kapelou/api",
+    "preview": "npm run preview --workspace=@kapelou/web",
+    "db:generate": "npm run db:generate --workspace=@kapelou/api",
     "db:migrate": "npm run db:migrate --workspace=@kapelou/api",
-    "db:inspect": "npm run db:inspect --workspace=@kapelou/api"
+    "db:check": "npm run db:check --workspace=@kapelou/api",
+    "auth:bootstrap": "npm run auth:bootstrap --workspace=@kapelou/api",
+    "mail:check": "npm run mail:check --workspace=@kapelou/api"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   }
 }
